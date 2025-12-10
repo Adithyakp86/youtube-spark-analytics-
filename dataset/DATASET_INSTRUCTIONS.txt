@@ -1,0 +1,66 @@
+========================================================================
+YOUTUBE TRENDING DATASET - DOWNLOAD INSTRUCTIONS
+========================================================================
+
+This folder should contain YouTube trending video CSV files from Kaggle.
+
+STEP 1: Download the Dataset
+-----------------------------
+1. Visit: https://www.kaggle.com/datasets/datasnaek/youtube-new
+2. Sign in to your Kaggle account (create one if needed)
+3. Click "Download" button to get the ZIP file
+4. Extract the ZIP file
+
+STEP 2: Copy CSV Files
+----------------------
+From the extracted folder, copy ALL files named "*videos.csv" to this directory.
+
+Expected files:
+- USvideos.csv  (United States)
+- CAvideos.csv  (Canada)
+- GBvideos.csv  (Great Britain)
+- DEvideos.csv  (Germany)
+- FRvideos.csv  (France)
+- INvideos.csv  (India)
+- JPvideos.csv  (Japan)
+- KRvideos.csv  (South Korea)
+- MXvideos.csv  (Mexico)
+- RUvideos.csv  (Russia)
+
+Note: You can use any subset of these files. The ETL job will process all CSV files found in this folder.
+
+STEP 3: Run the ETL Job
+-----------------------
+After placing the CSV files here, run:
+
+    python spark_jobs/etl_job.py
+
+This will process all the data and create the cleaned dataset.
+
+========================================================================
+ALTERNATIVE: Use Sample Data for Testing
+========================================================================
+
+If you want to test the project quickly without downloading the full dataset:
+
+1. Create a small sample CSV with the following columns:
+   video_id, trending_date, title, channel_title, category_id, 
+   publish_time, tags, views, likes, dislikes, comment_count,
+   thumbnail_link, comments_disabled, ratings_disabled, 
+   video_error_or_removed, description
+
+2. Save it as "USvideos.csv" (or any country code + videos.csv)
+
+3. The ETL job will process even a single small file for testing.
+
+========================================================================
+NEED HELP?
+========================================================================
+
+If you encounter issues:
+1. Ensure CSV files have headers
+2. Check that filenames match pattern: *videos.csv
+3. Verify files are not empty
+4. Make sure you have read permissions
+
+For more help, see the main README.md file.

@@ -1,0 +1,415 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║              YOUTUBE TRENDING VIDEO ANALYSIS - FILE INDEX            ║
+║                     Complete Project File Listing                    ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════
+ROOT DIRECTORY FILES
+═══════════════════════════════════════════════════════════════════════
+
+📄 README.md
+   - Complete project documentation
+   - Setup and installation instructions
+   - Usage guide and troubleshooting
+   - Sample insights and analysis
+   - Lines: 506
+
+📄 QUICK_START_GUIDE.txt
+   - Beginner-friendly step-by-step guide
+   - Installation instructions
+   - Quick setup in 5 steps
+   - Troubleshooting section
+   - Lines: 270
+
+📄 PROJECT_SUMMARY.txt
+   - High-level project overview
+   - Technical specifications
+   - Architecture documentation
+   - Expected outputs and insights
+   - Presentation guide
+   - Lines: 529
+
+📄 FILE_INDEX.txt
+   - This file
+   - Complete listing of all project files
+   - Purpose and description of each file
+
+📄 requirements.txt
+   - Python package dependencies
+   - Version specifications
+   - Includes: PySpark, Streamlit, Plotly, Pandas
+   - Lines: 23
+
+📄 .gitignore
+   - Git ignore rules
+   - Excludes data files, logs, cache
+   - Python and Spark specific ignores
+   - Lines: 60
+
+═══════════════════════════════════════════════════════════════════════
+BATCH SCRIPTS (Windows)
+═══════════════════════════════════════════════════════════════════════
+
+🚀 run_etl.bat
+   - Launches ETL pipeline
+   - Checks Java installation
+   - Processes raw data into cleaned format
+   - Lines: 33
+
+🚀 run_analytics.bat
+   - Runs Spark SQL analytics job
+   - Generates CSV reports
+   - Creates analysis_results folder
+   - Lines: 24
+
+🚀 run_dashboard.bat
+   - Launches Streamlit dashboard
+   - Opens browser at localhost:8501
+   - Interactive visualization interface
+   - Lines: 16
+
+🚀 run_complete_pipeline.bat
+   - Runs entire pipeline sequentially
+   - ETL → Analytics → Dashboard
+   - All-in-one execution script
+   - Lines: 63
+
+🚀 generate_sample_data.bat
+   - Creates sample YouTube data for testing
+   - Generates ~5300 sample videos
+   - Quick way to test without Kaggle dataset
+   - Lines: 39
+
+═══════════════════════════════════════════════════════════════════════
+SPARK_JOBS/ DIRECTORY
+═══════════════════════════════════════════════════════════════════════
+
+📁 spark_jobs/__init__.py
+   - Package initializer
+   - Makes spark_jobs a Python package
+   - Lines: 3
+
+🐍 spark_jobs/etl_job.py
+   - ETL Pipeline implementation
+   - Loads multiple CSV files
+   - Cleans and transforms data
+   - Creates engagement_score metric
+   - Saves to Parquet format
+   - Lines: 224
+   
+   Functions:
+   - create_spark_session()
+   - load_csv_files(spark, dataset_path)
+   - clean_data(df)
+   - transform_data(df)
+   - save_cleaned_data(df, output_path)
+   - main()
+
+🐍 spark_jobs/analysis_job.py
+   - Analytics engine using Spark SQL
+   - 7 different analytics queries
+   - Generates CSV reports
+   - Lines: 311
+   
+   Functions:
+   - create_spark_session()
+   - load_cleaned_data(spark, data_path)
+   - analyze_trending_categories(spark)
+   - analyze_top_channels(spark)
+   - analyze_top_viewed_videos(spark)
+   - analyze_highest_engagement(spark)
+   - analyze_like_dislike_ratio(spark)
+   - analyze_trending_by_month(spark)
+   - analyze_country_statistics(spark)
+   - save_analysis_results(results_dict, output_path)
+   - main()
+
+🐍 spark_jobs/generate_sample_data.py
+   - Sample data generator for testing
+   - Creates realistic YouTube trending data
+   - Generates 4 country files (US, IN, GB, CA)
+   - Lines: 198
+   
+   Functions:
+   - generate_sample_data(num_videos, country_code)
+   - save_to_csv(data, filename)
+   - main()
+
+═══════════════════════════════════════════════════════════════════════
+DASHBOARD/ DIRECTORY
+═══════════════════════════════════════════════════════════════════════
+
+🎨 dashboard/app.py
+   - Streamlit web dashboard
+   - Interactive visualizations with Plotly
+   - Multiple chart types and filters
+   - Auto-refresh capability
+   - Lines: 455
+   
+   Functions:
+   - get_spark_session()
+   - load_data()
+   - get_category_name(category_id)
+   - filter_data(df, country_filter, category_filter)
+   - show_top_categories(df)
+   - show_top_channels(df)
+   - show_top_videos(df)
+   - show_engagement_leaderboard(df)
+   - show_monthly_trend(df)
+   - show_statistics(df)
+   - main()
+   
+   Features:
+   - Statistics overview cards
+   - Top categories bar chart
+   - Top channels horizontal bar chart
+   - Most viewed videos leaderboard
+   - Engagement score visualization
+   - Monthly trend analysis
+   - Country and category filters
+   - Custom CSS styling
+
+═══════════════════════════════════════════════════════════════════════
+DATASET/ DIRECTORY
+═══════════════════════════════════════════════════════════════════════
+
+📁 dataset/DATASET_INSTRUCTIONS.txt
+   - Instructions for downloading Kaggle dataset
+   - Step-by-step guide
+   - Alternative sample data option
+   - Expected file names
+   - Lines: 67
+
+📥 Place YouTube CSV files here:
+   - USvideos.csv (United States)
+   - CAvideos.csv (Canada)
+   - GBvideos.csv (Great Britain)
+   - INvideos.csv (India)
+   - DEvideos.csv (Germany)
+   - FRvideos.csv (France)
+   - JPvideos.csv (Japan)
+   - KRvideos.csv (South Korea)
+   - MXvideos.csv (Mexico)
+   - RUvideos.csv (Russia)
+   - [Any other country files from Kaggle]
+
+═══════════════════════════════════════════════════════════════════════
+CLEANED_DATA/ DIRECTORY (Generated by ETL)
+═══════════════════════════════════════════════════════════════════════
+
+📁 cleaned_data/
+   - Created automatically by etl_job.py
+   - Contains Parquet files (optimized format)
+   - Used by analytics and dashboard
+   - Columnar storage for fast querying
+   
+   Structure:
+   - part-*.parquet (data files)
+   - _SUCCESS (completion marker)
+
+📁 cleaned_data_csv/
+   - CSV version of cleaned data
+   - Single merged file for inspection
+   - Easier to view in Excel/text editor
+
+═══════════════════════════════════════════════════════════════════════
+ANALYSIS_RESULTS/ DIRECTORY (Generated by Analytics Job)
+═══════════════════════════════════════════════════════════════════════
+
+📁 analysis_results/
+   - Created by analysis_job.py
+   - Contains CSV files with analytics results
+   
+   Subdirectories:
+   - trending_categories/
+   - top_channels/
+   - top_viewed_videos/
+   - highest_engagement/
+   - like_dislike_ratio/
+   - trending_by_month/
+   - country_statistics/
+   
+   Each contains:
+   - part-*.csv (result data)
+   - _SUCCESS (completion marker)
+
+═══════════════════════════════════════════════════════════════════════
+FILE STATISTICS
+═══════════════════════════════════════════════════════════════════════
+
+Total Files Created: 17
+
+Python Scripts: 4
+   - etl_job.py (224 lines)
+   - analysis_job.py (311 lines)
+   - generate_sample_data.py (198 lines)
+   - app.py (455 lines)
+   Total: 1,188 lines of Python code
+
+Batch Scripts: 5
+   - run_etl.bat (33 lines)
+   - run_analytics.bat (24 lines)
+   - run_dashboard.bat (16 lines)
+   - run_complete_pipeline.bat (63 lines)
+   - generate_sample_data.bat (39 lines)
+   Total: 175 lines
+
+Documentation: 5
+   - README.md (506 lines)
+   - QUICK_START_GUIDE.txt (270 lines)
+   - PROJECT_SUMMARY.txt (529 lines)
+   - DATASET_INSTRUCTIONS.txt (67 lines)
+   - FILE_INDEX.txt (this file)
+   Total: ~1,500 lines
+
+Configuration: 2
+   - requirements.txt (23 lines)
+   - .gitignore (60 lines)
+
+Package Files: 1
+   - __init__.py (3 lines)
+
+═══════════════════════════════════════════════════════════════════════
+PROJECT STATISTICS
+═══════════════════════════════════════════════════════════════════════
+
+Total Lines of Code: ~1,200 lines (Python)
+Total Lines of Scripts: ~175 lines (Batch)
+Total Documentation: ~1,500 lines
+Total Configuration: ~85 lines
+
+Grand Total: ~3,000 lines
+
+Languages Used:
+   - Python (primary)
+   - Batch scripting (Windows)
+   - Markdown (documentation)
+   - Plain text (guides)
+
+Frameworks & Libraries:
+   - Apache Spark 3.5.0
+   - PySpark
+   - Streamlit 1.29.0
+   - Plotly 5.18.0
+   - Pandas 2.1.4
+   - NumPy 1.26.2
+
+═══════════════════════════════════════════════════════════════════════
+EXECUTION ORDER
+═══════════════════════════════════════════════════════════════════════
+
+Recommended workflow:
+
+1. SETUP (One-time)
+   - Install Java 8 or 11
+   - Install Python 3.8+
+   - pip install -r requirements.txt
+
+2. DATA PREPARATION (One-time or when data changes)
+   Option A: Download Kaggle dataset → place in dataset/
+   Option B: run generate_sample_data.bat
+
+3. ETL PIPELINE (Run when data changes)
+   run_etl.bat
+   OR
+   python spark_jobs/etl_job.py
+
+4. ANALYTICS (Optional - for detailed reports)
+   run_analytics.bat
+   OR
+   python spark_jobs/analysis_job.py
+
+5. DASHBOARD (For interactive exploration)
+   run_dashboard.bat
+   OR
+   streamlit run dashboard/app.py
+
+6. COMPLETE PIPELINE (All in one)
+   run_complete_pipeline.bat
+
+═══════════════════════════════════════════════════════════════════════
+FILE DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════
+
+etl_job.py depends on:
+   - dataset/*.csv (input)
+   - requirements.txt (dependencies)
+
+analysis_job.py depends on:
+   - cleaned_data/ (from ETL)
+   - requirements.txt (dependencies)
+
+app.py (dashboard) depends on:
+   - cleaned_data/ (from ETL)
+   - requirements.txt (dependencies)
+
+generate_sample_data.py depends on:
+   - Nothing (standalone)
+
+Batch scripts depend on:
+   - Python installation
+   - Java installation (for Spark jobs)
+   - Corresponding Python scripts
+
+═══════════════════════════════════════════════════════════════════════
+KEY FEATURES BY FILE
+═══════════════════════════════════════════════════════════════════════
+
+etl_job.py:
+   ✓ Multi-file CSV loading
+   ✓ Data merging across countries
+   ✓ Null value removal
+   ✓ Duplicate detection
+   ✓ Timestamp conversion
+   ✓ Date component extraction
+   ✓ Engagement score calculation
+   ✓ Parquet output format
+
+analysis_job.py:
+   ✓ Category trend analysis
+   ✓ Channel performance metrics
+   ✓ View count ranking
+   ✓ Engagement score ranking
+   ✓ Like/dislike ratio calculation
+   ✓ Monthly pattern detection
+   ✓ Country statistics
+   ✓ CSV report generation
+
+app.py:
+   ✓ Real-time data visualization
+   ✓ Interactive filtering
+   ✓ Multiple chart types
+   ✓ Statistics cards
+   ✓ Auto-refresh option
+   ✓ Responsive design
+   ✓ Custom styling
+   ✓ Data caching
+
+generate_sample_data.py:
+   ✓ Realistic data generation
+   ✓ Multiple country support
+   ✓ Proper schema matching
+   ✓ Varied video metrics
+   ✓ Random but realistic values
+
+═══════════════════════════════════════════════════════════════════════
+NOTES
+═══════════════════════════════════════════════════════════════════════
+
+- All Python files use PySpark for distributed processing
+- Batch files are Windows-specific (use shell scripts for Linux/Mac)
+- Documentation is comprehensive and beginner-friendly
+- Sample data generator allows testing without Kaggle account
+- Project follows standard Python package structure
+- Code is well-commented and modular
+- Suitable for final-year college projects
+- Industry-standard practices and patterns
+
+═══════════════════════════════════════════════════════════════════════
+
+End of File Index
+Last Updated: November 2024
+
+═══════════════════════════════════════════════════════════════════════

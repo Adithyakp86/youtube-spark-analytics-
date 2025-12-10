@@ -1,0 +1,269 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║      YOUTUBE TRENDING VIDEO ANALYSIS - QUICK START GUIDE             ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+This guide will help you set up and run the project in 5 simple steps.
+
+═══════════════════════════════════════════════════════════════════════
+STEP 1: INSTALL PREREQUISITES
+═══════════════════════════════════════════════════════════════════════
+
+1.1 Install Java (REQUIRED for Apache Spark)
+    ----------------------------------------
+    - Download: https://www.oracle.com/java/technologies/downloads/
+    - Install Java 8 or Java 11
+    - Set JAVA_HOME environment variable
+    
+    Verify installation:
+    > java -version
+    
+    Should show: java version "1.8.x" or "11.x.x"
+
+1.2 Install Python (if not already installed)
+    -----------------------------------------
+    - Download: https://www.python.org/downloads/
+    - Install Python 3.8 or higher
+    - Make sure to check "Add Python to PATH" during installation
+    
+    Verify installation:
+    > python --version
+    
+    Should show: Python 3.8.x or higher
+
+═══════════════════════════════════════════════════════════════════════
+STEP 2: INSTALL PYTHON DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════
+
+Open Command Prompt in the project folder and run:
+
+> pip install -r requirements.txt
+
+This will install:
+- PySpark (Apache Spark for Python)
+- Streamlit (Dashboard framework)
+- Plotly (Interactive charts)
+- Pandas, NumPy (Data processing)
+- And other dependencies
+
+Wait for installation to complete (may take 3-5 minutes)
+
+═══════════════════════════════════════════════════════════════════════
+STEP 3: DOWNLOAD YOUTUBE DATASET
+═══════════════════════════════════════════════════════════════════════
+
+3.1 Get the Dataset
+    ---------------
+    - Visit: https://www.kaggle.com/datasets/datasnaek/youtube-new
+    - Sign in to Kaggle (create free account if needed)
+    - Click "Download" to get the ZIP file
+    - Extract the ZIP file
+
+3.2 Copy CSV Files
+    --------------
+    - From extracted folder, copy ALL files named "*videos.csv"
+    - Paste them into the "dataset" folder in this project
+    
+    Examples:
+    - USvideos.csv
+    - INvideos.csv
+    - GBvideos.csv
+    - CAvideos.csv
+    - etc.
+    
+    Note: You can use any number of country files (minimum 1)
+
+═══════════════════════════════════════════════════════════════════════
+STEP 4: RUN ETL PIPELINE
+═══════════════════════════════════════════════════════════════════════
+
+Option A: Using Batch Script (Recommended for Windows)
+-------------------------------------------------------
+Simply double-click:
+    run_etl.bat
+
+Option B: Using Command Line
+-----------------------------
+> python spark_jobs\etl_job.py
+
+What happens:
+- Loads all CSV files from dataset folder
+- Merges data from different countries
+- Removes null values and duplicates
+- Converts timestamps and extracts date parts
+- Creates engagement_score metric
+- Saves cleaned data in "cleaned_data" folder
+
+Duration: 2-10 minutes (depending on dataset size)
+
+═══════════════════════════════════════════════════════════════════════
+STEP 5: LAUNCH DASHBOARD
+═══════════════════════════════════════════════════════════════════════
+
+Option A: Using Batch Script (Recommended)
+-------------------------------------------
+Simply double-click:
+    run_dashboard.bat
+
+Option B: Using Command Line
+-----------------------------
+> streamlit run dashboard\app.py
+
+What happens:
+- Dashboard opens in your browser at http://localhost:8501
+- You can now explore the interactive visualizations
+- Use filters to analyze specific countries or categories
+
+To stop the dashboard:
+- Press Ctrl+C in the command prompt window
+
+═══════════════════════════════════════════════════════════════════════
+OPTIONAL: RUN ANALYTICS JOB
+═══════════════════════════════════════════════════════════════════════
+
+To generate detailed analytics reports:
+
+Option A: Using Batch Script
+-----------------------------
+Double-click: run_analytics.bat
+
+Option B: Using Command Line
+-----------------------------
+> python spark_jobs\analysis_job.py
+
+This creates CSV files with:
+- Top trending categories
+- Top channels
+- Most viewed videos
+- Highest engagement videos
+- Like/dislike ratios
+- Monthly trends
+- Country statistics
+
+Results are saved in "analysis_results" folder
+
+═══════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════
+
+Problem: "JAVA_HOME is not set"
+Solution: 
+    1. Install Java 8 or 11
+    2. Set JAVA_HOME environment variable:
+       - Windows: Control Panel > System > Advanced > Environment Variables
+       - Add new system variable: JAVA_HOME = C:\Program Files\Java\jdk-11.x.x
+    3. Restart Command Prompt
+
+Problem: "No module named 'pyspark'"
+Solution:
+    > pip install pyspark==3.5.0
+
+Problem: "No CSV files found in dataset"
+Solution:
+    1. Download YouTube dataset from Kaggle
+    2. Place CSV files in "dataset" folder
+    3. Ensure files are named "*videos.csv"
+
+Problem: "streamlit: command not found"
+Solution:
+    > pip install streamlit==1.29.0
+
+Problem: Dashboard won't load
+Solution:
+    1. Make sure ETL job completed successfully
+    2. Check that "cleaned_data" folder exists and has files
+    3. Try running: streamlit run dashboard\app.py --server.port 8502
+
+═══════════════════════════════════════════════════════════════════════
+PROJECT STRUCTURE OVERVIEW
+═══════════════════════════════════════════════════════════════════════
+
+youtube-spark-project/
+├── dataset/                    ← Place your CSV files here
+├── cleaned_data/              ← Generated by ETL job
+├── spark_jobs/
+│   ├── etl_job.py            ← Data cleaning & transformation
+│   └── analysis_job.py       ← Spark SQL analytics
+├── dashboard/
+│   └── app.py                ← Streamlit dashboard
+├── requirements.txt           ← Python dependencies
+├── run_etl.bat               ← Quick run ETL
+├── run_analytics.bat         ← Quick run analytics
+├── run_dashboard.bat         ← Quick run dashboard
+└── README.md                  ← Full documentation
+
+═══════════════════════════════════════════════════════════════════════
+TYPICAL WORKFLOW
+═══════════════════════════════════════════════════════════════════════
+
+First Time Setup:
+    1. Install Java and Python
+    2. Install dependencies: pip install -r requirements.txt
+    3. Download and place dataset in "dataset" folder
+
+Every Time You Want to Analyze:
+    1. Run ETL: run_etl.bat (only if data changed)
+    2. Launch Dashboard: run_dashboard.bat
+    3. Explore insights in browser
+
+For Detailed Reports:
+    1. Run Analytics: run_analytics.bat
+    2. Check "analysis_results" folder for CSV files
+
+═══════════════════════════════════════════════════════════════════════
+WHAT TO EXPECT
+═══════════════════════════════════════════════════════════════════════
+
+ETL Output:
+    - Console shows loading progress
+    - Data cleaning statistics
+    - Final record count
+    - Sample data preview
+    - Takes 2-10 minutes
+
+Dashboard Features:
+    - 📊 Top trending categories bar chart
+    - 🎬 Top channels horizontal bar chart
+    - 🔥 Most viewed videos leaderboard
+    - ⭐ Engagement score rankings
+    - 📅 Monthly trending patterns
+    - 🔍 Interactive country & category filters
+    - 🔄 Auto-refresh option
+
+═══════════════════════════════════════════════════════════════════════
+FOR COLLEGE PROJECT PRESENTATION
+═══════════════════════════════════════════════════════════════════════
+
+Demo Checklist:
+    ✓ Show project folder structure
+    ✓ Explain ETL pipeline (show etl_job.py)
+    ✓ Run ETL job and show output
+    ✓ Launch dashboard
+    ✓ Demonstrate filters and charts
+    ✓ Explain engagement_score formula
+    ✓ Show sample insights
+    ✓ Discuss Spark SQL queries (show analysis_job.py)
+
+Key Points to Mention:
+    - Uses Apache Spark for big data processing
+    - Distributed computing capabilities
+    - Real-world data from YouTube
+    - Interactive visualization with Streamlit
+    - Complete ETL pipeline implementation
+    - Multiple countries and categories analyzed
+
+═══════════════════════════════════════════════════════════════════════
+NEED MORE HELP?
+═══════════════════════════════════════════════════════════════════════
+
+1. Read the full README.md for detailed documentation
+2. Check dataset/DATASET_INSTRUCTIONS.txt for dataset help
+3. Review code comments in Python files
+4. Check Spark logs if errors occur
+
+═══════════════════════════════════════════════════════════════════════
+
+Good luck with your project! 🚀
+
+═══════════════════════════════════════════════════════════════════════
